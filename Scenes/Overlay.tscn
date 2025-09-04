@@ -1,0 +1,260 @@
+[gd_scene load_steps=12 format=3 uid="uid://c4mfeqwpy3tfu"]
+
+[ext_resource type="Theme" uid="uid://1ebvsouqlkqj" path="res://Assets/Overlay/DefaultTheme.tres" id="1_5tm8m"]
+[ext_resource type="Script" uid="uid://csyynpn56272s" path="res://Scripts/Overlay/MainMenu.gd" id="2_bop1o"]
+[ext_resource type="FontFile" uid="uid://ci6ojspkymvw7" path="res://Assets/Overlay/monogram.ttf" id="2_hdbwg"]
+[ext_resource type="Texture2D" uid="uid://1oxf44uctiic" path="res://Assets/Overlay/Pastel UI.png" id="3_56vda"]
+[ext_resource type="AudioStream" uid="uid://cd41ve3x4mpl6" path="res://Assets/Game/Music/Radiohead.ogg" id="3_l3hj7"]
+[ext_resource type="AudioStream" uid="uid://c4hqugkamilgp" path="res://Assets/Game/Music/Groovy Saturday.ogg" id="4_1okvy"]
+[ext_resource type="Script" uid="uid://cyckuytuysftw" path="res://Scripts/Overlay/CreditsMenu.gd" id="4_fg122"]
+[ext_resource type="Script" uid="uid://claja0tjjc4ra" path="res://Scripts/Overlay/AudioPlayer.gd" id="4_rqkrj"]
+[ext_resource type="AudioStream" uid="uid://c7p6org6sijb0" path="res://Assets/Game/Music/High End Party.ogg" id="7_fg122"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_04r18"]
+texture = ExtResource("3_56vda")
+texture_margin_left = 7.96577
+texture_margin_top = 11.4707
+texture_margin_right = 7.96577
+texture_margin_bottom = 8.68993
+region_rect = Rect2(111, 9, 57, 81)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jvn5v"]
+font = ExtResource("2_hdbwg")
+font_size = 80
+font_color = Color(1, 0.760784, 0.172549, 1)
+outline_size = 15
+outline_color = Color(0.924216, 0.965583, 1, 1)
+shadow_color = Color(0.00750068, 0.0183332, 0.00446595, 1)
+
+[node name="Overlay" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 26.0
+offset_top = 13.0
+offset_right = 26.0
+offset_bottom = 13.0
+mouse_filter = 1
+
+[node name="MainMenu" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 443.0
+offset_top = 118.0
+offset_right = 685.0
+offset_bottom = 420.0
+theme = ExtResource("1_5tm8m")
+script = ExtResource("2_bop1o")
+
+[node name="AudioControls" type="Panel" parent="MainMenu"]
+layout_mode = 0
+offset_top = 314.0
+offset_right = 242.0
+offset_bottom = 399.0
+theme = ExtResource("1_5tm8m")
+theme_override_styles/panel = SubResource("StyleBoxTexture_04r18")
+
+[node name="VolumeSlider" type="HSlider" parent="MainMenu/AudioControls"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 49.0
+offset_right = 224.0
+offset_bottom = 65.0
+theme = ExtResource("1_5tm8m")
+value = 50.0
+
+[node name="VolumeLabel" type="Label" parent="MainMenu/AudioControls"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 19.0
+offset_right = 225.0
+offset_bottom = 49.0
+theme = ExtResource("1_5tm8m")
+theme_override_colors/font_color = Color(0.772549, 0.639216, 0.854902, 1)
+theme_override_colors/font_shadow_color = Color(0.804743, 0.804743, 0.804743, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_hdbwg")
+theme_override_font_sizes/font_size = 31
+text = "Music volume"
+horizontal_alignment = 1
+
+[node name="MenuList" type="VBoxContainer" parent="MainMenu"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 29.0
+offset_right = 222.0
+offset_bottom = 287.0
+theme = ExtResource("1_5tm8m")
+
+[node name="Game Name" type="Label" parent="MainMenu/MenuList"]
+layout_mode = 2
+text = "Ducky"
+label_settings = SubResource("LabelSettings_jvn5v")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play Button" type="Button" parent="MainMenu/MenuList"]
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("1_5tm8m")
+text = "Start"
+
+[node name="Credits Button" type="Button" parent="MainMenu/MenuList"]
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("1_5tm8m")
+text = "Credits"
+
+[node name="Exit Button" type="Button" parent="MainMenu/MenuList"]
+layout_mode = 2
+focus_mode = 0
+theme = ExtResource("1_5tm8m")
+text = "Exit"
+
+[node name="CreditsMenu" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 232.0
+offset_top = 26.0
+offset_right = 872.0
+offset_bottom = 530.0
+theme = ExtResource("1_5tm8m")
+script = ExtResource("4_fg122")
+
+[node name="Label" type="Label" parent="CreditsMenu"]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 17.0
+offset_right = 487.0
+offset_bottom = 88.0
+theme = ExtResource("1_5tm8m")
+theme_override_colors/font_color = Color(0.772549, 0.639216, 0.854902, 1)
+theme_override_fonts/font = ExtResource("2_hdbwg")
+theme_override_font_sizes/font_size = 71
+text = "Credits"
+
+[node name="CloseCreditsButton" type="Button" parent="CreditsMenu"]
+layout_mode = 0
+offset_left = 573.0
+offset_top = 15.0
+offset_right = 625.0
+offset_bottom = 75.0
+theme = ExtResource("1_5tm8m")
+theme_override_font_sizes/font_size = 36
+text = "✕"
+
+[node name="CreditsList" type="VBoxContainer" parent="CreditsMenu"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 100.0
+offset_right = 585.0
+offset_bottom = 483.0
+theme_override_constants/separation = 5
+
+[node name="Credit1" type="VBoxContainer" parent="CreditsMenu/CreditsList"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Author" type="Label" parent="CreditsMenu/CreditsList/Credit1"]
+layout_mode = 2
+theme = ExtResource("1_5tm8m")
+theme_override_colors/font_color = Color(0.217547, 0.3519, 0.459788, 1)
+text = "cloudmaker97"
+
+[node name="Description" type="Label" parent="CreditsMenu/CreditsList/Credit1"]
+layout_mode = 2
+theme = ExtResource("1_5tm8m")
+theme_override_colors/font_color = Color(0.0989419, 0.178135, 0.241518, 1)
+text = "Developer, Game Idea, Duck Graphics"
+
+[node name="Credit2" type="VBoxContainer" parent="CreditsMenu/CreditsList"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Author" type="Label" parent="CreditsMenu/CreditsList/Credit2"]
+layout_mode = 2
+theme = ExtResource("1_5tm8m")
+theme_override_colors/font_color = Color(0.217547, 0.3519, 0.459788, 1)
+text = "datagoblin"
+
+[node name="Description" type="Label" parent="CreditsMenu/CreditsList/Credit2"]
+layout_mode = 2
+theme = ExtResource("1_5tm8m")
+theme_override_colors/font_color = Color(0.0989419, 0.178135, 0.241518, 1)
+text = "Monogram Font, Open Source"
+
+[node name="Credit3" type="VBoxContainer" parent="CreditsMenu/CreditsList"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Author" type="Label" parent="CreditsMenu/CreditsList/Credit3"]
+layout_mode = 2
+theme = ExtResource("1_5tm8m")
+theme_override_colors/font_color = Color(0.217547, 0.3519, 0.459788, 1)
+text = "ToffeeCraft"
+
+[node name="Description" type="Label" parent="CreditsMenu/CreditsList/Credit3"]
+layout_mode = 2
+theme = ExtResource("1_5tm8m")
+theme_override_colors/font_color = Color(0.0989419, 0.178135, 0.241518, 1)
+text = "Overlay design, Open Source"
+
+[node name="Credit4" type="VBoxContainer" parent="CreditsMenu/CreditsList"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Author" type="Label" parent="CreditsMenu/CreditsList/Credit4"]
+layout_mode = 2
+theme = ExtResource("1_5tm8m")
+theme_override_colors/font_color = Color(0.217547, 0.3519, 0.459788, 1)
+text = "jhaeka"
+
+[node name="Description" type="Label" parent="CreditsMenu/CreditsList/Credit4"]
+layout_mode = 2
+theme = ExtResource("1_5tm8m")
+theme_override_colors/font_color = Color(0.0989419, 0.178135, 0.241518, 1)
+text = "Background music, Open Source"
+
+[node name="AudioPlayer" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_rqkrj")
+
+[node name="MenuSound" type="AudioStreamPlayer2D" parent="AudioPlayer"]
+stream = ExtResource("7_fg122")
+
+[node name="CreditsSound" type="AudioStreamPlayer2D" parent="AudioPlayer"]
+stream = ExtResource("3_l3hj7")
+
+[node name="GameSound" type="AudioStreamPlayer2D" parent="AudioPlayer"]
+stream = ExtResource("4_1okvy")
+
+[node name="GameMenu" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 19.0
+offset_right = 172.0
+offset_bottom = 104.0
+theme = ExtResource("1_5tm8m")
+
+[node name="GameTimer" type="Label" parent="GameMenu"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 154.0
+offset_bottom = 38.0
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndGameButton" type="Button" parent="GameMenu"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 46.0
+offset_right = 149.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 21
+text = "End game"
+
+[connection signal="value_changed" from="MainMenu/AudioControls/VolumeSlider" to="AudioPlayer" method="onVolumeSliderChanged"]
+[connection signal="pressed" from="MainMenu/MenuList/Play Button" to="MainMenu" method="onPlayButtonPressed"]
+[connection signal="pressed" from="MainMenu/MenuList/Credits Button" to="MainMenu" method="onCreditsButtonPressed"]
+[connection signal="pressed" from="MainMenu/MenuList/Exit Button" to="MainMenu" method="onExitButtonPressed"]
+[connection signal="pressed" from="CreditsMenu/CloseCreditsButton" to="CreditsMenu" method="closeCreditsMenu"]

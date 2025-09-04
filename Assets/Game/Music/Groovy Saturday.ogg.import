@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c4hqugkamilgp"
+path="res://.godot/imported/Groovy Saturday.ogg-7934a85176c832d9d569c471a896481b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Game/Music/Groovy Saturday.ogg"
+dest_files=["res://.godot/imported/Groovy Saturday.ogg-7934a85176c832d9d569c471a896481b.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

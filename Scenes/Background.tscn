@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcsonv47r21a4"]
+
+[ext_resource type="Script" uid="uid://5gsvhuswtbv1" path="res://Scripts/Background.gd" id="1_l3thc"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_l3thc"]
+
+[node name="Background" type="Node2D"]
+script = ExtResource("1_l3thc")
+
+[node name="BackgroundNight" type="Sprite2D" parent="."]
+self_modulate = Color(0.212305, 0.212305, 0.212305, 1)
+position = Vector2(575.75, 323.75)
+scale = Vector2(1152.5, 648.5)
+texture = SubResource("CanvasTexture_l3thc")
+
+[node name="BackgroundDay" type="Sprite2D" parent="."]
+self_modulate = Color(0.28801, 0.437658, 0.46271, 1)
+position = Vector2(575.75, 323.75)
+scale = Vector2(1152.5, 648.5)
+texture = SubResource("CanvasTexture_l3thc")

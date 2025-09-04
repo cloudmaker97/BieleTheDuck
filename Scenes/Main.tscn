@@ -1,0 +1,209 @@
+[gd_scene load_steps=18 format=3 uid="uid://fjy8nm3t7472"]
+
+[ext_resource type="PackedScene" uid="uid://cf8vnuyo0nhx8" path="res://Scenes/Duck.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://bcsonv47r21a4" path="res://Scenes/Background.tscn" id="1_r0du0"]
+[ext_resource type="PackedScene" uid="uid://c1awx5dptghsi" path="res://Scenes/Bread.tscn" id="2_pbw6q"]
+[ext_resource type="Texture2D" uid="uid://bue26sx3labpj" path="res://Assets/Game/Biele.png" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://c4mfeqwpy3tfu" path="res://Scenes/Overlay.tscn" id="4_rgh2o"]
+[ext_resource type="Script" uid="uid://bi51rnyyppqrn" path="res://Scripts/GameArea.gd" id="4_v1gob"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uu6xs"]
+atlas = ExtResource("2_uu6xs")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r0du0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uu6xs")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cm0pq"]
+atlas = ExtResource("2_uu6xs")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0du0"]
+atlas = ExtResource("2_uu6xs")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fos0i"]
+atlas = ExtResource("2_uu6xs")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dxm6"]
+atlas = ExtResource("2_uu6xs")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgr22"]
+atlas = ExtResource("2_uu6xs")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trn2v"]
+atlas = ExtResource("2_uu6xs")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_03owx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cm0pq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0du0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cm0pq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fos0i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dxm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgr22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trn2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dxm6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v1gob"]
+size = Vector2(912, 37)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pbw6q"]
+
+[node name="World" type="Node2D"]
+
+[node name="Background" parent="." instance=ExtResource("1_r0du0")]
+
+[node name="Duck" parent="." instance=ExtResource("1_glv2v")]
+position = Vector2(100, 551)
+scale = Vector2(6, 6)
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Flower" type="Node2D" parent="Ground"]
+
+[node name="Flowers" type="AnimatedSprite2D" parent="Ground/Flower"]
+position = Vector2(598, 503)
+scale = Vector2(8.76, 8.76)
+sprite_frames = SubResource("SpriteFrames_r0du0")
+
+[node name="Flowers2" type="AnimatedSprite2D" parent="Ground/Flower"]
+position = Vector2(973, 503)
+scale = Vector2(8.76, 8.76)
+sprite_frames = SubResource("SpriteFrames_r0du0")
+
+[node name="Grass" type="Node2D" parent="Ground"]
+
+[node name="Grass1" type="AnimatedSprite2D" parent="Ground/Grass"]
+position = Vector2(96, 552)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_03owx")
+autoplay = "default"
+frame_progress = 0.0519815
+
+[node name="Grass2" type="AnimatedSprite2D" parent="Ground/Grass"]
+position = Vector2(283, 552)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_03owx")
+autoplay = "default"
+frame_progress = 0.12097
+
+[node name="Grass3" type="AnimatedSprite2D" parent="Ground/Grass"]
+position = Vector2(475, 552)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_03owx")
+autoplay = "default"
+frame_progress = 0.36785
+
+[node name="Grass4" type="AnimatedSprite2D" parent="Ground/Grass"]
+position = Vector2(667, 552)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_03owx")
+autoplay = "default"
+frame_progress = 0.346002
+
+[node name="Grass5" type="AnimatedSprite2D" parent="Ground/Grass"]
+position = Vector2(859, 552)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_03owx")
+autoplay = "default"
+frame_progress = 0.288554
+
+[node name="Grass6" type="AnimatedSprite2D" parent="Ground/Grass"]
+position = Vector2(1051, 552)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_03owx")
+autoplay = "default"
+frame_progress = 0.0406688
+
+[node name="Grass7" type="AnimatedSprite2D" parent="Ground/Grass"]
+position = Vector2(1243, 552)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_03owx")
+autoplay = "default"
+frame_progress = 0.626052
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="GameArea" type="Node2D" parent="."]
+script = ExtResource("4_v1gob")
+
+[node name="FallingBread" type="Node2D" parent="GameArea"]
+
+[node name="SpawnArea" type="StaticBody2D" parent="GameArea/FallingBread"]
+
+[node name="SpawnAreaShape" type="CollisionShape2D" parent="GameArea/FallingBread/SpawnArea"]
+position = Vector2(660, -46.5)
+shape = SubResource("RectangleShape2D_v1gob")
+
+[node name="Objects" type="Node2D" parent="GameArea/FallingBread"]
+
+[node name="Bread" parent="GameArea/FallingBread/Objects" instance=ExtResource("2_pbw6q")]
+position = Vector2(277, 154)
+
+[node name="SpawnTimer" type="Timer" parent="GameArea/FallingBread"]
+wait_time = 0.615
+autostart = true
+
+[node name="Ground" type="StaticBody2D" parent="GameArea"]
+
+[node name="WorldBoundary" type="CollisionShape2D" parent="GameArea/Ground"]
+position = Vector2(267, 634)
+shape = SubResource("WorldBoundaryShape2D_pbw6q")
+
+[node name="Crumb Area" type="Area2D" parent="GameArea"]
+
+[node name="CrumbBoundary" type="CollisionShape2D" parent="GameArea/Crumb Area"]
+position = Vector2(267, 612)
+shape = SubResource("WorldBoundaryShape2D_pbw6q")
+
+[node name="Overlay" parent="." instance=ExtResource("4_rgh2o")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = 1.0
+offset_right = 8.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="timeout" from="GameArea/FallingBread/SpawnTimer" to="GameArea" method="onSpawnTimerTimeout"]
+[connection signal="body_shape_entered" from="GameArea/Crumb Area" to="GameArea" method="onCrumbAreaBodyEntered"]

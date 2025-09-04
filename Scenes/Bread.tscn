@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3 uid="uid://c1awx5dptghsi"]
+
+[ext_resource type="Script" uid="uid://uclgloo0aiox" path="res://Scripts/Bread.gd" id="1_3fmri"]
+[ext_resource type="Texture2D" uid="uid://bue26sx3labpj" path="res://Assets/Game/Biele.png" id="1_xpm5l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3fmri"]
+atlas = ExtResource("1_xpm5l")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w32gl"]
+atlas = ExtResource("1_xpm5l")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68njn"]
+atlas = ExtResource("1_xpm5l")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_558ci"]
+atlas = ExtResource("1_xpm5l")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aemhv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3fmri")
+}],
+"loop": true,
+"name": &"big",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w32gl")
+}],
+"loop": true,
+"name": &"crumbs",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68njn")
+}],
+"loop": true,
+"name": &"low",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_558ci")
+}],
+"loop": true,
+"name": &"medium",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fmri"]
+size = Vector2(26, 0.666667)
+
+[node name="Bread" type="Node2D"]
+script = ExtResource("1_3fmri")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="RigidBody2D"]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_aemhv")
+animation = &"big"
+autoplay = "big"
+
+[node name="CollisionCrumb" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(-1, 38)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_3fmri")

@@ -1,0 +1,218 @@
+[gd_scene load_steps=30 format=3 uid="uid://cf8vnuyo0nhx8"]
+
+[ext_resource type="Texture2D" uid="uid://bue26sx3labpj" path="res://Assets/Game/Biele.png" id="1_7lphl"]
+[ext_resource type="Script" uid="uid://brtxeprd1bmmm" path="res://Scripts/Duck.gd" id="1_tbfnu"]
+[ext_resource type="Texture2D" uid="uid://b1wimmrv8ekli" path="res://Assets/Game/Duck/Duck.png" id="2_kobk1"]
+[ext_resource type="AudioStream" uid="uid://t37gdfpdo0y2" path="res://Assets/Game/Sounds/Quack1.ogg" id="3_5ep3k"]
+[ext_resource type="Texture2D" uid="uid://cme2tcg4sn1oj" path="res://Assets/Game/Duck/Duck Cylinder.png" id="3_qiktx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rvkc3"]
+size = Vector2(24, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qiktx"]
+atlas = ExtResource("2_kobk1")
+region = Rect2(128, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f17gh"]
+atlas = ExtResource("2_kobk1")
+region = Rect2(160, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8k0o"]
+atlas = ExtResource("2_kobk1")
+region = Rect2(192, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enhka"]
+atlas = ExtResource("2_kobk1")
+region = Rect2(224, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74icv"]
+atlas = ExtResource("2_kobk1")
+region = Rect2(256, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3b65o"]
+atlas = ExtResource("3_qiktx")
+region = Rect2(128, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkk3b"]
+atlas = ExtResource("3_qiktx")
+region = Rect2(160, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xv2qs"]
+atlas = ExtResource("3_qiktx")
+region = Rect2(192, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnygk"]
+atlas = ExtResource("3_qiktx")
+region = Rect2(224, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxl2m"]
+atlas = ExtResource("3_qiktx")
+region = Rect2(256, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2cvv"]
+atlas = ExtResource("2_kobk1")
+region = Rect2(0, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7yo0"]
+atlas = ExtResource("2_kobk1")
+region = Rect2(32, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhkbe"]
+atlas = ExtResource("2_kobk1")
+region = Rect2(64, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrd0d"]
+atlas = ExtResource("2_kobk1")
+region = Rect2(96, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wv5ge"]
+atlas = ExtResource("3_qiktx")
+region = Rect2(0, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqik4"]
+atlas = ExtResource("3_qiktx")
+region = Rect2(32, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p46i7"]
+atlas = ExtResource("3_qiktx")
+region = Rect2(64, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jnk2"]
+atlas = ExtResource("3_qiktx")
+region = Rect2(96, 0, 32, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tbfnu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qiktx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f17gh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8k0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enhka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74icv")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3b65o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkk3b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xv2qs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnygk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxl2m")
+}],
+"loop": true,
+"name": &"idle_cylinder",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2cvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7yo0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhkbe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrd0d")
+}],
+"loop": true,
+"name": &"quak",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wv5ge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqik4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p46i7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jnk2")
+}],
+"loop": true,
+"name": &"quak_cylinder",
+"speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lphl"]
+atlas = ExtResource("1_7lphl")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbfnu"]
+atlas = ExtResource("1_7lphl")
+region = Rect2(160, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q5bb"]
+atlas = ExtResource("1_7lphl")
+region = Rect2(192, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dnh61"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lphl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbfnu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5q5bb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Duck" type="Node2D"]
+script = ExtResource("1_tbfnu")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="DuckBox" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_rvkc3")
+
+[node name="Duck" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_tbfnu")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Speech" type="AnimatedSprite2D" parent="."]
+position = Vector2(24, -19)
+sprite_frames = SubResource("SpriteFrames_dnh61")
+autoplay = "default"
+frame_progress = 0.633515
+
+[node name="QuackTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="QuackSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_5ep3k")
+
+[connection signal="mouse_entered" from="Hitbox" to="." method="onHitboxMouseEntered"]
+[connection signal="mouse_exited" from="Hitbox" to="." method="onHitboxMouseLeaved"]
